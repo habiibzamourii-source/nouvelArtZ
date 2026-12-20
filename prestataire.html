@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Devenir prestataire - ArtizPro.tn</title>
+  <meta name="description" content="Créez votre compte et publiez 3 services gratuitement.">
+  <script src="js/langue.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="images/icone-192.png">
+  <meta name="theme-color" content="#15130f">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="vendor/fontawesome.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="zone bloc"><div class="etroit">
+  <h1>Devenir prestataire</h1><p class="gris" style="margin:10px 0 26px">Créez votre compte, puis publiez votre premier service.</p>
+  <form class="formulaire" id="formulaire"><div id="info" class="message" role="alert" hidden></div><p id="transforme" class="message info" hidden>Votre compte client devient un compte artisan. Vous gardez votre numéro et votre mot de passe. Vos demandes en cours seront supprimées.</p><p id="parraine" class="message" hidden>Un prestataire vous a invité. Bienvenue !</p>
+    <div class="packs" role="radiogroup" aria-label="Pack" style="gap:14px">
+      <label class="pack"><span><input type="radio" name="pack" value="gratuit" checked><strong>Gratuit</strong></span><span class="petit gris">3 services publiés</span></label>
+      <label class="pack"><span><input type="radio" name="pack" value="pro"><strong>Pro, 29 DT par mois</strong></span><span class="petit gris">Services illimités, en tête des résultats</span></label>
+    </div>
+    <label class="champ"><span>Nom ou nom de l’entreprise</span><input name="nom_entreprise" minlength="2" maxlength="80" required placeholder="Ali Plomberie"></label>
+    <label class="champ"><span>Votre métier</span><select name="specialite" required></select></label>
+    <fieldset id="identifiants" class="formulaire">
+    <label class="champ"><span>Numéro de téléphone</span><input name="telephone" type="tel" autocomplete="tel" placeholder="25 123 456" required><small>Il sert à vous connecter et les clients vous contactent dessus.</small></label>
+    <label class="champ"><span>Mot de passe</span><input name="motdepasse" type="password" autocomplete="new-password" minlength="8" required><small>8 caractères au minimum.</small></label>
+    </fieldset>
+    <label class="champ"><span>Email (facultatif)</span><input name="email" type="email" maxlength="120" autocomplete="email"><small>Affiché sur votre profil public.</small></label>
+    <label class="champ"><span>Présentation (facultatif)</span><textarea name="description" maxlength="2000" placeholder="Votre expérience, vos zones d’intervention…"></textarea></label>
+    <p class="petit gris">En créant un compte, vous acceptez les <a class="lien" href="regles.html">règles du site</a>.</p>
+    <button class="btn btn-plein">Créer mon compte</button><p class="petit">Déjà inscrit ? <a class="lien" href="connexion.html">Se connecter</a></p>
+  </form></div></section>
+</main>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/commun.js"></script>
+<script src="js/inscription.js"></script>
+</body>
+</html>

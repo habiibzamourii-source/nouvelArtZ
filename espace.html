@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon espace - ArtizPro.tn</title>
+  <meta name="description" content="Gérez vos services, votre profil et votre pack.">
+  <script src="js/langue.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="images/icone-192.png">
+  <meta name="theme-color" content="#15130f">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="vendor/fontawesome.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="tableau"><div class="zone">
+  <div class="identite" id="identite"></div>
+  <div class="compteurs" id="compteurs"></div>
+  <div id="prochaine"></div>
+  <div id="offrePro"></div>
+</div></section>
+<section class="zone bloc">
+  <div id="installer"></div><div id="alertes"></div>
+  <button type="button" class="selecteur" id="selecteur" aria-haspopup="dialog"><span id="selecteurNom"></span><span class="ouvrir-menu"><i class="fa-solid fa-grip"></i> <span>Menu</span></span></button>
+  <div class="espace">
+    <nav class="onglets" id="onglets" aria-label="Mon espace">
+      <p class="groupe">Clients</p>
+      <button data-onglet="urgences"><i class="fa-solid fa-bolt"></i>Urgences des clients</button><button data-onglet="demandes"><i class="fa-solid fa-inbox"></i>Demandes des clients</button><button data-onglet="interventions"><i class="fa-solid fa-calendar-check"></i>Mes interventions</button>
+      <p class="groupe">Ma vitrine</p>
+      <button data-onglet="projets"><i class="fa-solid fa-layer-group"></i>Mes services</button><button data-onglet="profil"><i class="fa-solid fa-user"></i>Mon profil</button><button data-onglet="horaires"><i class="fa-solid fa-clock"></i>Horaires</button><button data-onglet="galerie" data-pro><i class="fa-solid fa-images"></i>Galerie</button><button data-onglet="avis" data-pro><i class="fa-solid fa-star-half-stroke"></i>Avis</button>
+      <p class="groupe">Mon compte</p>
+      <button data-onglet="statistiques" data-pro><i class="fa-solid fa-chart-column"></i>Statistiques</button><button data-onglet="parrainage"><i class="fa-solid fa-user-plus"></i>Parrainage</button><button data-onglet="pack"><i class="fa-solid fa-star"></i>Mon pack</button><button id="sortir"><i class="fa-solid fa-right-from-bracket"></i>Déconnexion</button>
+    </nav>
+    <div><div id="info" class="message" role="status" style="margin-bottom:20px" hidden></div><div id="panneau"></div></div>
+  </div>
+</section>
+<dialog class="feuille" id="feuilleMenu" aria-label="Mon espace"><div class="boite"><div class="poignee" aria-hidden="true"></div><div id="contenuMenu"></div><button class="btn" type="button" id="fermerMenu">Fermer</button></div></dialog>
+<dialog id="fenetreReponse" aria-labelledby="titreReponse"><form class="formulaire boite" id="formReponse">
+  <div><h2>Répondre au client</h2><p class="gris" id="titreReponse"></p></div><div id="infoReponse" class="message erreur" role="alert" hidden></div>
+  <div class="deux"><label class="champ"><span>Votre prix en DT</span><input name="prix" type="number" min="1" max="99999" step="0.5" inputmode="decimal"><small>Vide = « Prix à voir sur place ».</small></label><label class="champ"><span>Quand venez-vous ?</span><select name="quand" required></select></label></div>
+  <label class="champ"><span>Message (facultatif)</span><textarea name="message" maxlength="600" placeholder="Ce qui est compris : déplacement, pièces, main-d’œuvre…"></textarea></label>
+  <div class="actions"><button class="btn btn-plein">Envoyer ma réponse</button><button class="btn" type="button" id="annulerReponse">Annuler</button></div>
+</form></dialog>
+<dialog id="editeur" aria-labelledby="editeurTitre"><form class="formulaire boite" id="formService">
+  <h2 id="editeurTitre"></h2><div id="infoService" class="message erreur" role="alert" hidden></div>
+  <label class="champ"><span>Titre</span><input name="titre" minlength="8" maxlength="90" required placeholder="Je répare votre fuite d’eau en 24 h"></label>
+  <label class="champ"><span>Métier</span><select name="metier" required></select></label>
+  <label class="champ"><span>Description</span><textarea name="description" minlength="20" maxlength="3000" required placeholder="Ce qui est inclus, les matériaux, le déplacement…"></textarea></label>
+  <div class="deux"><label class="champ"><span>Prix de départ en DT</span><input name="prix" type="number" min="1" max="99999" step="0.5" inputmode="decimal"><small>Laissez vide pour « Sur devis ».</small></label><label class="champ"><span>Délai</span><input name="delai" maxlength="40" placeholder="2 jours"></label></div>
+  <label class="champ"><span>Photo</span><img class="apercu" id="apercu" alt="" hidden><input name="photo" type="file" accept="image/*"><small>Sans photo, celle du métier est affichée.</small></label>
+  <div class="actions"><button class="btn btn-plein" name="publie" value="1">Publier</button><button class="btn" name="publie" value="">Garder en brouillon</button><button class="btn" type="button" id="annuler">Annuler</button></div>
+</form></dialog>
+</main>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/commun.js"></script>
+<script src="js/alertes.js"></script>
+<script src="js/recadrage.js"></script>
+<script src="js/espace.js"></script>
+</body>
+</html>

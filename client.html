@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon espace - ArtizPro.tn</title>
+  <meta name="description" content="Vos urgences et votre compte.">
+  <script src="js/langue.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="images/icone-192.png">
+  <meta name="theme-color" content="#15130f">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="vendor/fontawesome.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="tableau"><div class="zone">
+  <div class="identite" id="identite"></div>
+  <div class="compteurs" id="compteurs"></div>
+  <div id="prochaine"></div>
+</div></section>
+<section class="zone bloc">
+  <div id="installer"></div><div id="alertes"></div>
+  <nav class="onglets en-ligne" id="onglets" aria-label="Mon espace"><button data-onglet="demandes"><i class="fa-solid fa-bolt"></i>Mes urgences</button><button data-onglet="compte"><i class="fa-solid fa-user"></i>Mon compte</button><button id="sortir"><i class="fa-solid fa-right-from-bracket"></i>Déconnexion</button></nav>
+  <div id="info" class="message" role="status" style="margin-bottom:20px" hidden></div><div id="panneau"></div>
+</section>
+<dialog id="fenetreFin" aria-labelledby="titreFin"><form class="formulaire boite" id="formFin">
+  <div><h2 id="titreFin">Le travail est fini</h2><p class="gris" id="texteFin">Votre avis aide les autres habitants de Bizerte.</p></div><div id="infoFin" class="message erreur" role="alert" hidden></div>
+  <div id="blocAvis"><fieldset class="etoiles"><legend>Votre note</legend><input type="radio" name="note" id="f5" value="5" required><label for="f5" aria-label="5/5"><i class="fa-solid fa-star"></i></label><input type="radio" name="note" id="f4" value="4" required><label for="f4" aria-label="4/5"><i class="fa-solid fa-star"></i></label><input type="radio" name="note" id="f3" value="3" required><label for="f3" aria-label="3/5"><i class="fa-solid fa-star"></i></label><input type="radio" name="note" id="f2" value="2" required><label for="f2" aria-label="2/5"><i class="fa-solid fa-star"></i></label><input type="radio" name="note" id="f1" value="1" required><label for="f1" aria-label="1/5"><i class="fa-solid fa-star"></i></label></fieldset>
+  <label class="champ"><span>Votre avis</span><textarea name="commentaire" minlength="5" maxlength="1000" required placeholder="Le travail, les délais, le prix…"></textarea></label></div>
+  <div class="actions"><button class="btn btn-plein" id="boutonFin">Confirmer et publier mon avis</button><button class="btn" type="button" id="annulerFin">Annuler</button></div>
+</form></dialog>
+</main>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/commun.js"></script>
+<script src="js/demandes.js"></script>
+<script src="js/alertes.js"></script>
+<script src="js/client.js"></script>
+</body>
+</html>

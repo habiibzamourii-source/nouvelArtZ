@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Connexion - ArtizPro.tn</title>
+  <meta name="description" content="Connectez-vous à votre espace ArtizPro.">
+  <script src="js/langue.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="images/icone-192.png">
+  <meta name="theme-color" content="#15130f">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="vendor/fontawesome.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="fond-connexion">
+<section class="zone"><div class="carte-connexion">
+  <h1>Connexion</h1>
+  <form class="formulaire" id="formulaire" novalidate><div id="info" class="message" role="alert" hidden></div>
+    <label class="champ"><span>Numéro de téléphone</span><input name="telephone" type="tel" inputmode="tel" autocomplete="tel" placeholder="25 123 456" required></label>
+    <label class="champ"><span>Mot de passe</span><span class="mot-de-passe"><input name="motdepasse" type="password" autocomplete="current-password" required><button type="button" id="voir" aria-label="Afficher le mot de passe" aria-pressed="false"><i class="fa-solid fa-eye"></i></button></span></label>
+    <button class="btn btn-plein btn-large">Se connecter</button>
+    <a class="lien petit oubli" id="oubli" target="_blank" rel="noopener">Mot de passe oublié ?</a>
+  </form>
+  <div class="nouveau"><p class="gris">Pas encore de compte ?</p><a class="btn btn-contour btn-large" href="choix.html">Créer un compte</a></div>
+</div></section>
+</main>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/commun.js"></script>
+<script src="js/connexion.js"></script>
+</body>
+</html>

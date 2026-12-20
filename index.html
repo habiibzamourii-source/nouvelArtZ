@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ArtizPro.tn : les artisans de Bizerte</title>
+  <meta name="description" content="Trouvez un artisan, un traiteur ou un expert numérique à Bizerte.">
+  <script src="js/langue.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="images/icone-192.png">
+  <meta name="theme-color" content="#15130f">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="vendor/fontawesome.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="heros"><div class="zone">
+  <h1>Bizerte a ses artisans. Trouvez le vôtre.</h1>
+  <p>Comparez les prix et les avis, puis choisissez un professionnel de votre ville.</p>
+  <form class="grande-recherche" action="recherche.html" role="search" autocomplete="off">
+    <input id="recherche" name="q" placeholder="Réparer une fuite, gâteau de mariage, site web…" aria-label="De quoi avez-vous besoin ?">
+    <button aria-label="Rechercher"><i class="fa-solid fa-magnifying-glass"></i></button>
+    <div class="suggestions" id="suggestions" hidden></div>
+  </form>
+</div></section>
+<section class="zone entrees" aria-label="Que voulez-vous faire ?">
+  <a class="entree urgente" href="besoin.html"><i class="fa-solid fa-bolt"></i><div><h2>Publier une urgence</h2><p>Les artisans du métier la reçoivent et répondent avec un prix.</p></div></a>
+  <a class="entree" href="prestataire.html"><i class="fa-solid fa-screwdriver-wrench"></i><div><h2>Je suis artisan</h2><p>Publiez vos services et recevez des clients.</p></div></a>
+</section>
+<div class="zone" id="installer"></div>
+<section class="zone" id="suivi" hidden></section>
+<section class="zone bloc">
+  <div class="titre-ligne"><h2>À la une chez les Pro</h2><a class="lien" href="recherche.html">Tous les services</a></div>
+  <p class="gris intro-vitrine">Un service par prestataire Pro. Ils changent tout seuls.</p>
+  <div class="grille vitrine" id="services" aria-live="off"></div>
+</section>
+<section class="zone bloc" id="blocPros" hidden>
+  <div class="titre-ligne"><h2>Prestataires Pro</h2><a class="lien" href="recherche.html?type=profils">Tous les prestataires</a></div>
+  <div class="grille" id="pros"></div>
+</section>
+<section class="zone bloc">
+  <div class="titre-ligne"><h2>Explorer par métier</h2><a class="lien" href="metiers.html">Tous les métiers</a></div>
+  <div class="metiers" id="metiers"></div>
+</section>
+<section class="cab"><div class="zone">
+  <div><h2>Ici, on est jaune et noir</h2>
+    <p>Le Club Athlétique Bizertin fait battre le cœur de la ville depuis 1928. En 1988, il a été le premier club tunisien à gagner une coupe d’Afrique.</p>
+    <div class="actions"><a class="btn btn-contour" href="https://www.cab-officiel.com/billetterie/" target="_blank" rel="noopener">Billetterie du club</a><a class="btn btn-contour" href="https://www.cab-officiel.com/" target="_blank" rel="noopener">Site officiel du CAB</a></div>
+    <p class="petit">ArtizPro soutient le club mais n’en est pas un site officiel.</p></div>
+  <dl><div><dt>1928</dt><dd>Fondation du club</dd></div><div><dt>4</dt><dd>Championnats de Tunisie</dd></div><div><dt>3</dt><dd>Coupes de Tunisie</dd></div><div><dt>1988</dt><dd>Coupe d’Afrique des vainqueurs de coupe</dd></div></dl>
+</div></section>
+<section class="etapes"><div class="zone bloc">
+  <h2 style="margin-bottom:26px">Comment ça marche</h2>
+  <ol>
+    <li><h3>Dites ce qu’il vous faut</h3><p>Publiez une urgence ou choisissez vous-même un artisan.</p></li>
+    <li><h3>Parlez à l’artisan</h3><p>Par téléphone ou WhatsApp, sans intermédiaire.</p></li>
+    <li><h3>Réglez sur place</h3><p>Vous convenez du prix et du paiement directement ensemble.</p></li>
+  </ol>
+  <p style="margin-top:28px"><a class="lien" href="aide.html">Voir qui peut faire quoi</a></p>
+</div></section>
+<section class="zone bloc"><div class="appel">
+  <div><h2>Vous avez un savoir-faire ?</h2><p>Publiez 3 services gratuitement et recevez les urgences des clients sur votre téléphone.</p></div>
+  <a class="btn" href="prestataire.html">Devenir prestataire</a>
+</div></section>
+</main>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/commun.js"></script>
+<script src="js/accueil.js"></script>
+</body>
+</html>

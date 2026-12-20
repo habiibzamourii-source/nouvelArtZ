@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rechercher un service - ArtizPro.tn</title>
+  <meta name="description" content="Recherchez un service par métier, gouvernorat et budget.">
+  <script src="js/langue.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="images/icone-192.png">
+  <meta name="theme-color" content="#15130f">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="vendor/fontawesome.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="zone bloc">
+  <div class="titre-ligne" style="align-items:center;flex-wrap:wrap">
+    <div><h1 id="titre" style="font-size:clamp(1.5rem,3.4vw,2.1rem)">Services</h1><p class="gris" id="total" role="status"></p></div>
+    <div class="bascule" role="group" aria-label="Afficher"><button data-type="services">Services</button><button data-type="profils">Prestataires</button></div>
+  </div>
+  <div class="resultats">
+    <form class="filtres" id="filtres">
+      <label class="champ"><span>Métier</span><select name="metier"></select></label>
+      <label class="champ" data-services><span>Budget maximum</span><select name="prix"><option value="">Tous les prix</option><option value="50">50 DT</option><option value="100">100 DT</option><option value="300">300 DT</option><option value="1000">1 000 DT</option></select></label>
+      <label class="champ" data-services><span>Trier par</span><select name="tri"><option value="">Pertinence</option><option value="recent">Plus récents</option><option value="prix">Prix croissant</option></select></label>
+      <label class="case"><input type="checkbox" name="urgence"><span>Disponible maintenant</span></label>
+    </form>
+    <div><p class="message erreur" id="danger" style="margin-bottom:22px" hidden>Fuite de gaz, incendie ou personne en danger : appelez d’abord la Protection civile au 198.</p><div class="grille" id="liste"></div><div style="text-align:center;margin-top:32px"><button class="btn btn-contour" id="plus" hidden>Afficher plus de services</button></div></div>
+  </div>
+</section>
+</main>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/commun.js"></script>
+<script src="js/recherche.js"></script>
+</body>
+</html>

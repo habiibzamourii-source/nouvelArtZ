@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publier une urgence - ArtizPro.tn</title>
+  <meta name="description" content="Publiez votre urgence gratuitement. Les artisans de Bizerte vous répondent avec un prix.">
+  <script src="js/langue.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="images/icone-192.png">
+  <meta name="theme-color" content="#15130f">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="vendor/fontawesome.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="zone bloc"><div class="etroit" id="contenu">
+  <h1>Publier une urgence</h1><p class="gris" style="margin:10px 0 18px">Gratuit et sans engagement, à Bizerte. Les artisans du métier répondent avec un prix et vous choisissez.</p>
+  <a class="rappel tout-de-suite" href="urgence.html" id="toutDeSuite"><i class="fa-solid fa-phone-volume"></i><div><strong>Besoin de quelqu’un dans l’heure ?</strong><span class="petit">Appelez un artisan disponible maintenant, sans compte.</span></div><span class="lien">Voir les disponibles</span></a>
+  <form class="formulaire" id="formulaire"><div id="info" class="message" role="alert" hidden></div>
+    <fieldset><legend class="legende">Pour quand ?</legend><div class="delais"><label class="pack"><span><input type="radio" name="delai" value="urgent" checked><strong>Urgent</strong></span><span class="petit gris">Aujourd’hui</span></label><label class="pack"><span><input type="radio" name="delai" value="48h"><strong>Sous 48 heures</strong></span><span class="petit gris">Demain ou après-demain</span></label><label class="pack"><span><input type="radio" name="delai" value="semaine"><strong>Cette semaine</strong></span><span class="petit gris">Dans les 7 jours</span></label><label class="pack"><span><input type="radio" name="delai" value="souple"><strong>Pas pressé</strong></span><span class="petit gris">À convenir ensemble</span></label></div></fieldset>
+    <p class="message info" id="quiVoit"></p>
+    <label class="champ"><span>De quoi avez-vous besoin ?</span><input name="titre" minlength="8" maxlength="90" required placeholder="Réparer un chauffe-eau qui fuit"></label>
+    <label class="champ"><span>Métier</span><select name="metier" required></select></label>
+    <label class="champ"><span>Détails</span><textarea name="description" minlength="15" maxlength="1500" required placeholder="Depuis quand, quelle pièce, quel jour vous convient…"></textarea><small>N’écrivez pas votre adresse exacte ici.</small></label>
+    <label class="champ"><span>Photos (facultatif)</span><input name="photos" type="file" accept="image/*" multiple><small>3 au maximum. Seuls les artisans du métier les voient.</small></label><div class="photos-demande" id="apercus"></div>
+    <div class="deux"><label class="champ"><span>Budget</span><select name="tranche"><option value="Budget à discuter">Je ne sais pas</option><option value="Moins de 50 DT">Moins de 50 DT</option><option value="De 50 à 150 DT">De 50 à 150 DT</option><option value="De 150 à 500 DT">De 150 à 500 DT</option><option value="De 500 à 1500 DT">De 500 à 1500 DT</option><option value="Plus de 1500 DT">Plus de 1500 DT</option></select></label><label class="champ"><span>Quartier (facultatif)</span><input name="quartier" maxlength="60" placeholder="Corniche, Bab Mateur…"></label></div>
+    <label class="champ"><span>Vos disponibilités (facultatif)</span><input name="disponibilites" maxlength="120" placeholder="Après 17 h, samedi toute la journée"></label>
+    <fieldset class="nouveau-compte" id="nouveauCompte"><legend>Votre compte</legend>
+      <p class="petit gris">Il se crée en même temps que votre urgence. Déjà inscrit ? <a class="lien" id="dejaInscrit" href="connexion.html">Se connecter</a></p>
+      <div class="deux"><label class="champ"><span>Votre nom</span><input name="nom" minlength="2" maxlength="60" autocomplete="name" required></label><label class="champ"><span>Votre numéro</span><input name="telephone" type="tel" autocomplete="tel" placeholder="25 123 456" required></label></div>
+      <label class="champ"><span>Mot de passe</span><input name="motdepasse" type="password" autocomplete="new-password" minlength="8" required><small>8 caractères au minimum. Il sert à suivre vos urgences.</small></label></fieldset>
+    <p class="message" id="compteConnu" hidden></p>
+    <label class="case"><input type="checkbox" name="accord" required><span class="normal">J’accepte que les artisans inscrits dans ce métier voient mon nom, mon numéro et mes photos. Le public ne les voit pas.</span></label>
+    <button class="btn btn-plein">Publier mon urgence</button>
+  </form></div></section>
+</main>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/commun.js"></script>
+<script src="js/besoin.js"></script>
+</body>
+</html>

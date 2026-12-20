@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signaler un problème - ArtizPro.tn</title>
+  <meta name="description" content="Signalez un prestataire, un service, un avis ou une demande.">
+  <script src="js/langue.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="images/icone-192.png">
+  <meta name="theme-color" content="#15130f">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="vendor/fontawesome.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="zone bloc"><div class="etroit" id="contenu">
+  <h1>Signaler un problème</h1><p class="gris" style="margin:10px 0 26px">Nous lisons chaque signalement. La personne signalée ne voit pas votre nom.</p>
+  <form class="formulaire" id="formulaire"><div id="info" class="message" role="alert" hidden></div>
+    <label class="champ"><span>Que signalez-vous ?</span><select name="type"><option value="site">Un problème sur le site</option><option value="prestataire">Un prestataire</option><option value="projet">Un service</option><option value="avis">Un avis</option><option value="demande">Une demande de client</option></select></label>
+    <label class="champ"><span>Motif</span><select name="motif" required><option value="">Choisir</option><option value="Arnaque ou argent demandé d’avance">Arnaque ou argent demandé d’avance</option><option value="Travail non fait ou mal fait">Travail non fait ou mal fait</option><option value="Faux avis">Faux avis</option><option value="Faux numéro ou usurpation">Faux numéro ou usurpation</option><option value="Contenu choquant ou insulte">Contenu choquant ou insulte</option><option value="Autre">Autre</option></select></label>
+    <label class="champ"><span>Que s’est-il passé ?</span><textarea name="details" minlength="10" maxlength="2000" required></textarea></label>
+    <label class="champ"><span>Votre téléphone ou email (facultatif)</span><input name="contact" maxlength="120"><small>Seulement si vous voulez une réponse.</small></label>
+    <button class="btn btn-plein">Envoyer le signalement</button><p class="petit"><a class="lien" href="regles.html">Lire les règles du site</a></p>
+  </form></div></section>
+</main>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/commun.js"></script>
+<script src="js/signaler.js"></script>
+</body>
+</html>

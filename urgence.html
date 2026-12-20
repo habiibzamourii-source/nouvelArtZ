@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Artisans disponibles maintenant - ArtizPro.tn</title>
+  <meta name="description" content="Appelez un artisan disponible maintenant à Bizerte.">
+  <script src="js/langue.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="images/icone-192.png">
+  <meta name="theme-color" content="#15130f">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="vendor/fontawesome.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="zone bloc">
+  <p class="message erreur" style="margin-bottom:24px">Fuite de gaz, incendie ou personne en danger : appelez d’abord la Protection civile au 198.</p>
+  <h1>Artisans disponibles maintenant</h1>
+  <p class="gris" style="margin:10px 0 22px;max-width:62ch">Sans compte. Ces artisans ont indiqué qu’ils sont libres maintenant : appelez-les directement.</p>
+  <div class="metiers-urgence" id="depannages" role="group" aria-label="Quel métier ?"></div>
+  <label class="champ" style="max-width:320px;margin-bottom:26px"><span>Autre métier</span><select name="metier" id="metier"></select></label>
+  <div class="grille" id="liste"></div>
+  <div class="appel" id="publication" style="margin-top:40px"><div><h2>Personne ne répond ?</h2><p>Publiez votre urgence : elle est transférée aux artisans du métier, qui vous répondent avec un prix et une heure. Le compte client se crée en même temps, avec votre numéro.</p></div><a class="btn" id="publier" href="besoin.html?urgent=1">Publier mon urgence</a></div>
+  <div class="conseils"><h2>Évitez les mauvaises surprises</h2><ul class="qui"><li>Demandez le prix avant le déplacement : main-d’œuvre, pièces, nuit ou week-end.</li><li>Faites écrire ce prix, par exemple sur WhatsApp.</li><li>Ne payez pas tout d’avance. Réglez quand le travail est fini.</li><li>Regardez les avis et les photos sur le profil de l’artisan.</li><li>Un problème ? <a class="lien" href="signaler.html">Signalez-le</a>.</li></ul><p class="petit gris" style="margin-top:14px">ArtizPro met en relation et ne garantit pas l’heure d’arrivée. Seul l’artisan peut la confirmer.</p></div>
+</section>
+</main>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/commun.js"></script>
+<script src="js/urgence.js"></script>
+</body>
+</html>

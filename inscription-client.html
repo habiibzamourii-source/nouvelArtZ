@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Créer mon compte client - ArtizPro.tn</title>
+  <meta name="description" content="Créez votre compte pour publier vos urgences.">
+  <script src="js/langue.js"></script>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="images/icone-192.png">
+  <meta name="theme-color" content="#15130f">
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="vendor/fontawesome.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="zone bloc"><div style="max-width:480px;margin-inline:auto">
+  <h1>Créer mon compte client</h1><p class="gris" style="margin:10px 0 24px">Gratuit. Publiez vos urgences et suivez-les dans votre espace.</p>
+  <form class="formulaire" id="formulaire"><div id="info" class="message" role="alert" hidden></div>
+    <label class="champ"><span>Votre nom</span><input name="nom" minlength="2" maxlength="60" autocomplete="name" required></label>
+    <label class="champ"><span>Votre numéro</span><input name="telephone" type="tel" autocomplete="tel" placeholder="25 123 456" required><small>Les artisans vous appelleront dessus.</small></label>
+    <label class="champ"><span>Mot de passe</span><input name="motdepasse" type="password" autocomplete="new-password" minlength="8" required><small>8 caractères au minimum.</small></label>
+    <button class="btn btn-plein">Créer mon compte</button>
+    <p class="petit">Déjà inscrit ? <a class="lien" href="connexion.html">Se connecter</a></p>
+    <p class="petit">Vous proposez un service ? <a class="lien" href="prestataire.html">Créer un compte artisan</a></p>
+  </form></div></section>
+</main>
+<script src="vendor/supabase.js"></script>
+<script src="js/config.js"></script>
+<script src="js/commun.js"></script>
+<script src="js/inscription-client.js"></script>
+</body>
+</html>
